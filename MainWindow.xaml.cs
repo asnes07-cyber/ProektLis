@@ -1,23 +1,22 @@
 ﻿using System.Windows;
 
-
 namespace ProjectLis
 {
     public partial class MainWindow : Window
     {
+        private readonly DeleteDialog dialog = new DeleteDialog();
         private int count;
 
         public MainWindow()
         {
-            InitializeComponent(); 
+            InitializeComponent();
+            Loaded += (_, _) => dialog.Owner = this;
             OpenDialogButton.Click += OpenDialog;
         }
 
         private void OpenDialog(object sender, RoutedEventArgs e)
         {
-#warning Создание диалогового окна должно быть только один раз - явно
-            var dialog = new DeleteDialog { Owner = this };
-            dialog.ShowDialog();
+            dialog.Open();
             if (!dialog.Cancel)
             {
                 count++;
