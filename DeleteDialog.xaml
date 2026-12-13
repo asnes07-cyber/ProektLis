@@ -18,23 +18,29 @@
                        Padding="9,0,0,0" FontSize="13" />
 
             <Border Grid.Row="1" Background="#A4C7C9" BorderBrush="Black" BorderThickness="0,1.5">
-                <Grid Margin="21,0" VerticalAlignment="Center">
+                <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
 
-                    <Image Grid.RowSpan="2" Source="Info.png" Width="50" Height="50"
-                           Margin="0,0,32,0" AutomationProperties.Name="Информация" />
+                    <Image Grid.Column="0" Source="Info.png" Width="50" Height="50"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           AutomationProperties.Name="Информация" />
 
-                    <TextBlock Grid.Column="1" FontSize="18" FontWeight="Bold">
-                        Вы действительно хотите удалить<LineBreak />выбранные элементы?
-                    </TextBlock>
-                    <TextBlock Grid.Row="1" Grid.Column="1" Margin="3,17,0,0" FontSize="16">Будет удалено <Run x:Name="CountText" FontWeight="Bold" Text="44" /> элемента.</TextBlock>
+                    <Grid Grid.Column="1" Margin="11,0,21,0" VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" FontSize="18" FontWeight="Bold">
+                            Вы действительно хотите удалить<LineBreak />выбранные элементы?
+                        </TextBlock>
+                        <TextBlock Grid.Row="1" Margin="3,17,0,0" FontSize="16">
+                            Будет удалено <Run x:Name="CountText" FontWeight="Bold" Text="44" /> элемента.
+                        </TextBlock>
+                    </Grid>
                 </Grid>
             </Border>
 
