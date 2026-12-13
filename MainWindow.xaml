@@ -1,0 +1,6 @@
+﻿<Window x:Class="ProektLis.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ProektLis" Width="320" Height="180" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" FontFamily="Arial" Background="#EFEFEF">
+    <Grid>
+        <TextBlock x:Name="CountText" Text="0" FontSize="22" Margin="24,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+        <Button x:Name="OpenDialogButton" Content="Открыть диалог" Width="180" Height="35" Margin="24,70,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="14" Background="#D5DAF7" />
+    </Grid>
+</Window>

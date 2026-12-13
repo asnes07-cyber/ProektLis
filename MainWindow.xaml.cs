@@ -1,0 +1,27 @@
+﻿using System.Windows;
+
+
+namespace ProektLis
+{
+    public partial class MainWindow : Window
+    {
+        private int count;
+
+        public MainWindow()
+        {
+            InitializeComponent(); 
+            OpenDialogButton.Click += OpenDialog;
+        }
+
+        private void OpenDialog(object sender, RoutedEventArgs e)
+        {
+            var dialog = new DeleteDialog { Owner = this };
+            dialog.ShowDialog();
+            if (!dialog.Cancel)
+            {
+                count++;
+                CountText.Text = count.ToString();
+            }
+        }
+    }
+}

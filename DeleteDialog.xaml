@@ -1,0 +1,28 @@
+﻿<Window x:Class="ProektLis.DeleteDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:iel="clr-namespace:IEL.UserElementsControl;assembly=LibraryIEL" Title="Удаление нескольких элементов" Width="520" Height="221" WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent" FontFamily="Arial" UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <Grid>
+        <Border Background="#EFEFEF" BorderBrush="Black" BorderThickness="1.5" CornerRadius="10"/>
+
+        <TextBlock x:Name="CaptionText" Text="Удаление нескольких элементов" FontSize="13" Margin="11,1,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+        <Border Background="#A4C7C9" BorderBrush="Black" BorderThickness="0,1.5" Height="138" Margin="1,33,1,0" VerticalAlignment="Top"/>
+
+        <Border Width="50" Height="50" CornerRadius="25" BorderBrush="Black" BorderThickness="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="23,83,0,0"><TextBlock Text="i" FontSize="40" FontFamily="Times New Roman" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+
+        <TextBlock x:Name="QuestionLine1" Text="Вы действительно хотите удалить" FontSize="18" FontWeight="Bold" Margin="105,60,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+        <TextBlock x:Name="QuestionLine2" Text="выбранные элементы?" FontSize="18" FontWeight="Bold" Margin="105,80,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+        <TextBlock x:Name="CountPrefix" Text="Будет удалено " FontSize="16" Margin="108,119,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+        <TextBlock x:Name="CountText" Text="44" FontSize="16" FontWeight="Bold" Margin="222,119,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+        <TextBlock x:Name="CountSuffix" Text=" элемента." FontSize="16" Margin="242,119,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+        <iel:IELButtonText x:Name="DetailsButton" Text="Подробнее" Width="116" Height="35" Margin="9,0,0,8" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="14" CornerRadius="10" Focusable="True" IsTabStop="True" TabIndex="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+
+        <iel:IELButtonText x:Name="NoButton" Text="Нет" Width="109" Height="35" Margin="279,0,0,8" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="14" CornerRadius="10" Focusable="True" IsTabStop="True" TabIndex="1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+
+        <iel:IELButtonText x:Name="YesButton" Text="Да" Width="109" Height="35" Margin="402,0,0,8" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="14" CornerRadius="10" Focusable="True" IsTabStop="True" TabIndex="2" FontWeight="Bold" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    </Grid>
+</Window>
