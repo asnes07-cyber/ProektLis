@@ -9,6 +9,6 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="IEL" Version="[1.1.0]" />
+    <PackageReference Include="IEL" Version="1.1.3" />
   </ItemGroup>
 </Project>

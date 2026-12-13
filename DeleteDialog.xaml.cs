@@ -9,7 +9,11 @@ namespace ProjectLis
     public partial class DeleteDialog : Window
     {
         public bool Cancel { get; private set; } = true;
-
+#warning QuestionLine1 и QuestionLine2 можно объединить
+#warning CountPrefix, CountText, CountSuffix можно объединить
+#warning DetailsButton, NoButton, YesButton лучше всего сделать в отдельном контейнере
+#warning Иконка i, её лучше отображать через изображение
+#warning Разметка хорошая, но все элементы вложены только в сам глобальный контейнер, это не совсем удобно
         public DeleteDialog()
         {
             InitializeComponent();
@@ -20,8 +24,8 @@ namespace ProjectLis
             NoButton.SourceBackground.SetActiveSpecrum(SpectrumColor.Default, false);
             NoButton.Background = new QData(red, red, red, red);
 
-            NoButton.OnActivateMouseLeft += Answer;
-            YesButton.OnActivateMouseLeft += Answer;
+            NoButton.BasicActivate += Answer;
+            YesButton.BasicActivate += Answer;
         }
 
         private void Answer(object sender, MouseButtonEventArgs e)

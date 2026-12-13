@@ -15,6 +15,7 @@ namespace ProjectLis
 
         private void OpenDialog(object sender, RoutedEventArgs e)
         {
+#warning Создание диалогового окна должно быть только один раз - явно
             var dialog = new DeleteDialog { Owner = this };
             dialog.ShowDialog();
             if (!dialog.Cancel)
