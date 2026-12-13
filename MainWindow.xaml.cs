@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 
 
-namespace ProektLis
+namespace ProjectLis
 {
     public partial class MainWindow : Window
     {

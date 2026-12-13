@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace ProektLis
+namespace ProjectLis
 {
     public partial class App : Application
     {

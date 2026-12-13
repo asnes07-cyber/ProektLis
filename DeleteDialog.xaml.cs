@@ -4,7 +4,7 @@ using System.Windows.Media;
 using System.Windows;
 using System.Windows.Input;
 
-namespace ProektLis
+namespace ProjectLis
 {
     public partial class DeleteDialog : Window
     {
