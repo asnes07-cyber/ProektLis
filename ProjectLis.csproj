@@ -9,6 +9,10 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Info.png" />
+    <Resource Include="Info.png" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="IEL" Version="1.1.3" />
   </ItemGroup>
 </Project>

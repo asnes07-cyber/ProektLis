@@ -7,61 +7,57 @@
         Background="Transparent" FontFamily="Arial" UseLayoutRounding="True" SnapsToDevicePixels="True">
 
     <Border Background="#EFEFEF" BorderBrush="Black" BorderThickness="1.5" CornerRadius="10">
-        <DockPanel>
-            <TextBlock DockPanel.Dock="Top" Text="Удаление нескольких элементов"
-                       Height="31" Padding="9,0,0,0" FontSize="13" />
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="31" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-            <DockPanel DockPanel.Dock="Bottom" LastChildFill="False" Margin="7,7,7,6">
-                <IEL:IELButtonText x:Name="DetailsButton" DockPanel.Dock="Left" Text="Подробнее"
-                                   Width="116" Height="35" FontSize="14" CornerRadius="10"
+            <TextBlock Grid.Row="0" Text="Удаление нескольких элементов"
+                       Padding="9,0,0,0" FontSize="13" />
+
+            <Border Grid.Row="1" Background="#A4C7C9" BorderBrush="Black" BorderThickness="0,1.5">
+                <Grid Margin="21,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Image Grid.RowSpan="2" Source="Info.png" Width="50" Height="50"
+                           Margin="0,0,32,0" AutomationProperties.Name="Информация" />
+
+                    <TextBlock Grid.Column="1" FontSize="18" FontWeight="Bold">
+                        Вы действительно хотите удалить<LineBreak />выбранные элементы?
+                    </TextBlock>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Margin="3,17,0,0" FontSize="16">Будет удалено <Run x:Name="CountText" FontWeight="Bold" Text="44" /> элемента.</TextBlock>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2" Margin="7,7,7,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <IEL:IELButtonText x:Name="DetailsButton" Grid.Column="0" Text="Подробнее"
+                                   HorizontalAlignment="Left" Width="116" Height="35" FontSize="14" CornerRadius="10"
                                    Focusable="True" IsTabStop="True" TabIndex="0"
                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-                <IEL:IELButtonText x:Name="YesButton" DockPanel.Dock="Right" Text="Да"
-                                   Width="109" Height="35" FontSize="14" FontWeight="Bold" CornerRadius="10"
-                                   Focusable="True" IsTabStop="True" TabIndex="2"
-                                   HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-                <IEL:IELButtonText x:Name="NoButton" DockPanel.Dock="Right" Text="Нет" Margin="0,0,14,0"
+                <IEL:IELButtonText x:Name="NoButton" Grid.Column="1" Text="Нет" Margin="0,0,14,0"
                                    Width="109" Height="35" FontSize="14" CornerRadius="10"
                                    Focusable="True" IsTabStop="True" TabIndex="1"
                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-            </DockPanel>
-
-            <Border Background="#A4C7C9" BorderBrush="Black" BorderThickness="0,1.5">
-                <DockPanel VerticalAlignment="Center" Margin="21,0">
-                    <Image DockPanel.Dock="Left" Width="50" Height="50" Margin="0,0,32,0"
-                           AutomationProperties.Name="Информация">
-                        <Image.Source>
-                            <DrawingImage>
-                                <DrawingImage.Drawing>
-                                    <DrawingGroup>
-                                        <GeometryDrawing>
-                                            <GeometryDrawing.Pen>
-                                                <Pen Brush="Black" Thickness="2" />
-                                            </GeometryDrawing.Pen>
-                                            <GeometryDrawing.Geometry>
-                                                <EllipseGeometry Center="25,25" RadiusX="24" RadiusY="24" />
-                                            </GeometryDrawing.Geometry>
-                                        </GeometryDrawing>
-                                        <GeometryDrawing Brush="Black">
-                                            <GeometryDrawing.Geometry>
-                                                <EllipseGeometry Center="25,13" RadiusX="2.5" RadiusY="2.5" />
-                                            </GeometryDrawing.Geometry>
-                                        </GeometryDrawing>
-                                        <GeometryDrawing Brush="Black" Geometry="M20,20 H27 V36 H30 V38 H20 V36 H23 V22 H20 Z" />
-                                    </DrawingGroup>
-                                </DrawingImage.Drawing>
-                            </DrawingImage>
-                        </Image.Source>
-                    </Image>
-
-                    <DockPanel VerticalAlignment="Center">
-                        <TextBlock DockPanel.Dock="Top" FontSize="18" FontWeight="Bold">
-                            Вы действительно хотите удалить<LineBreak />выбранные элементы?
-                        </TextBlock>
-                        <TextBlock Margin="3,17,0,0" FontSize="16">Будет удалено <Run x:Name="CountText" FontWeight="Bold" Text="44" /> элемента.</TextBlock>
-                    </DockPanel>
-                </DockPanel>
-            </Border>
-        </DockPanel>
+                <IEL:IELButtonText x:Name="YesButton" Grid.Column="2" Text="Да"
+                                   Width="109" Height="35" FontSize="14" FontWeight="Bold" CornerRadius="10"
+                                   Focusable="True" IsTabStop="True" TabIndex="2"
+                                   HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </Grid>
+        </Grid>
     </Border>
 </Window>
