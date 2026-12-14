@@ -1,6 +1,5 @@
 ﻿using LibraryIEL.CORE.Themes.Data;
 using LibraryIEL.CORE.Themes.Palettes;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -14,15 +13,18 @@ namespace ProjectLis
         public DeleteDialog()
         {
             InitializeComponent();
+
             Color green = Color.FromRgb(152, 196, 142);
             Color red = Color.FromRgb(230, 70, 93);
+
             YesButton.SourceBackground.SetActiveSpecrum(SpectrumColor.Default, false);
             YesButton.Background = new QData(green, green, green, green);
+
             NoButton.SourceBackground.SetActiveSpecrum(SpectrumColor.Default, false);
             NoButton.Background = new QData(red, red, red, red);
 
-            NoButton.BasicActivate += Answer;
-            YesButton.BasicActivate += Answer;
+            YesButton.BasicActivate += AnswerYes;
+            NoButton.BasicActivate += AnswerNo;
         }
 
         public void Open()
@@ -31,20 +33,15 @@ namespace ProjectLis
             ShowDialog();
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        private void AnswerYes(object sender, MouseButtonEventArgs e)
         {
-            if (IsVisible)
-            {
-                e.Cancel = true;
-                Hide();
-            }
-
-            base.OnClosing(e);
+            Cancel = false;
+            Hide();
         }
 
-        private void Answer(object sender, MouseButtonEventArgs e)
+        private void AnswerNo(object sender, MouseButtonEventArgs e)
         {
-            Cancel = !ReferenceEquals(sender, YesButton);
+            Cancel = true;
             Hide();
         }
     }
