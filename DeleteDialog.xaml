@@ -37,12 +37,9 @@
 
                         <TextBlock Grid.Row="0" FontSize="18" FontWeight="Bold"
                                    TextAlignment="Center" HorizontalAlignment="Center">
-                            <Run Text="Вы " />
-                            <Run Text="действительно " />
-                            <Run Text="хотите " />
-                            <Run Text="удалить " />
-                            <Run Text="выбранные " />
-                            <Run Text="элементы?" />
+                            <Run Text="Вы действительно хотите удалить" />
+                            <LineBreak />
+                            <Run Text="выбранные элементы?" />
                         </TextBlock>
                         <TextBlock Grid.Row="1" Margin="3,17,0,0" FontSize="16"
                                    TextAlignment="Center" HorizontalAlignment="Center">
