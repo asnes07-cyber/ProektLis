@@ -13,6 +13,7 @@ namespace ProjectLis
 
             dialog = new DeleteDialog
             {
+#warning Не работает
                 Owner = this
             };
 
