@@ -9,13 +9,13 @@
     <Border Background="#EFEFEF" BorderBrush="Black" BorderThickness="1.5" CornerRadius="10">
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="31" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Text="Удаление нескольких элементов"
-                       Padding="9,0,0,0" FontSize="13" />
+                       Padding="9,7,0,7" FontSize="13" />
 
             <Border Grid.Row="1" Background="#A4C7C9" BorderBrush="Black" BorderThickness="0,1.5">
                 <Grid>
@@ -24,21 +24,31 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Image Grid.Column="0" Source="Info.png" Width="50" Height="50"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                    <Image Grid.Column="0" Source="Info.png" Width="Auto" Height="Auto"
+                           Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center"
                            AutomationProperties.Name="Информация" />
 
-                    <Grid Grid.Column="1" Margin="11,0,21,0" VerticalAlignment="Center">
+                    <Grid Grid.Column="1" Margin="11,0,21,0"
+                          HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" FontSize="18" FontWeight="Bold">
-                            Вы действительно хотите удалить<LineBreak />выбранные элементы?
+                        <TextBlock Grid.Row="0" FontSize="18" FontWeight="Bold"
+                                   TextAlignment="Center" HorizontalAlignment="Center">
+                            <Run Text="Вы " />
+                            <Run Text="действительно " />
+                            <Run Text="хотите " />
+                            <Run Text="удалить " />
+                            <Run Text="выбранные " />
+                            <Run Text="элементы?" />
                         </TextBlock>
-                        <TextBlock Grid.Row="1" Margin="3,17,0,0" FontSize="16">
-                            Будет удалено <Run x:Name="CountText" FontWeight="Bold" Text="44" /> элемента.
+                        <TextBlock Grid.Row="1" Margin="3,17,0,0" FontSize="16"
+                                   TextAlignment="Center" HorizontalAlignment="Center">
+                            <Run Text="Будет удалено " />
+                            <Run x:Name="CountText" FontWeight="Bold" Text="44" />
+                            <Run Text=" элемента." />
                         </TextBlock>
                     </Grid>
                 </Grid>
@@ -48,21 +58,24 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <IEL:IELButtonText x:Name="DetailsButton" Grid.Column="0" Text="Подробнее"
-                                   HorizontalAlignment="Left" Width="116" Height="35" FontSize="14" CornerRadius="10"
+                                   Width="Auto" Height="35" FontSize="14" CornerRadius="10"
                                    Focusable="True" IsTabStop="True" TabIndex="0"
+                                   HorizontalAlignment="Left"
                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-                <IEL:IELButtonText x:Name="NoButton" Grid.Column="1" Text="Нет" Margin="0,0,14,0"
-                                   Width="109" Height="35" FontSize="14" CornerRadius="10"
-                                   Focusable="True" IsTabStop="True" TabIndex="1"
-                                   HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-                <IEL:IELButtonText x:Name="YesButton" Grid.Column="2" Text="Да"
-                                   Width="109" Height="35" FontSize="14" FontWeight="Bold" CornerRadius="10"
-                                   Focusable="True" IsTabStop="True" TabIndex="2"
-                                   HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <IEL:IELButtonText x:Name="NoButton" Text="Нет" Margin="0,0,14,0"
+                                       Width="109" Height="35" FontSize="14" CornerRadius="10"
+                                       Focusable="True" IsTabStop="True" TabIndex="1"
+                                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                    <IEL:IELButtonText x:Name="YesButton" Text="Да"
+                                       Width="109" Height="35" FontSize="14" FontWeight="Bold" CornerRadius="10"
+                                       Focusable="True" IsTabStop="True" TabIndex="2"
+                                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                </StackPanel>
             </Grid>
         </Grid>
     </Border>
