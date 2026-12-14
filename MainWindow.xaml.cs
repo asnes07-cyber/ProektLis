@@ -4,19 +4,25 @@ namespace ProjectLis
 {
     public partial class MainWindow : Window
     {
-        private readonly DeleteDialog dialog = new DeleteDialog();
+        private readonly DeleteDialog dialog;
         private int count;
 
         public MainWindow()
         {
             InitializeComponent();
-            Loaded += (_, _) => dialog.Owner = this;
+
+            dialog = new DeleteDialog
+            {
+                Owner = this
+            };
+
             OpenDialogButton.Click += OpenDialog;
         }
 
         private void OpenDialog(object sender, RoutedEventArgs e)
         {
             dialog.Open();
+
             if (!dialog.Cancel)
             {
                 count++;
