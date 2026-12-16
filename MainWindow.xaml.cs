@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using LibraryIEL.CORE.Animation;
+using System.Windows;
 
 namespace ProjectLis
 {
@@ -10,7 +11,9 @@ namespace ProjectLis
         public MainWindow()
         {
             InitializeComponent();
+            ManagerAnimation.IsEnabled = true;
 
+#warning Просто new()
             dialog = new DeleteDialog();
 
             OpenDialogButton.Click += OpenDialog;
@@ -18,6 +21,7 @@ namespace ProjectLis
 
         private void OpenDialog(object sender, RoutedEventArgs e)
         {
+#warning Удали этот "Owner" Это же диалогое окно
             dialog.Owner = this;
             dialog.Open();
 

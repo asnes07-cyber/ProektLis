@@ -4,7 +4,7 @@
         xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
         Title="Удаление нескольких элементов" Width="520" Height="221"
         WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
-        Background="Transparent" FontFamily="Arial" UseLayoutRounding="True" SnapsToDevicePixels="True">
+        Background="Transparent" FontFamily="Arial" SnapsToDevicePixels="True" Opacity="0">
 
     <Border Background="#EFEFEF" BorderBrush="Black" BorderThickness="1.5" CornerRadius="10">
         <Grid>
