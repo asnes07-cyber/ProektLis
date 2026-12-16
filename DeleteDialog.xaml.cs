@@ -47,13 +47,6 @@ namespace ProjectLis
 
             YesButton.BasicActivate += AnswerYes;
             NoButton.BasicActivate += AnswerNo;
-
-            //Loaded += (sender, e) =>
-            //{
-            //    Opacity = 0d;
-            //    UpdateLayout();
-            //    ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty, 0d, 1d, TimeSpan.FromMilliseconds(200d));
-            //};
             AnimationOpacity.Completed += AnimationOpacityCompletedHandler;
         }
 
