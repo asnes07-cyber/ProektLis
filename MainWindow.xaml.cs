@@ -13,16 +13,13 @@ namespace ProjectLis
             InitializeComponent();
             ManagerAnimation.IsEnabled = true;
 
-#warning Просто new()
-            dialog = new DeleteDialog();
+            dialog = new();
 
             OpenDialogButton.Click += OpenDialog;
         }
 
         private void OpenDialog(object sender, RoutedEventArgs e)
         {
-#warning Удали этот "Owner" Это же диалогое окно
-            dialog.Owner = this;
             dialog.Open();
 
             if (!dialog.Cancel)

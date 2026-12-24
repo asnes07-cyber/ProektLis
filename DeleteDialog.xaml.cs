@@ -53,42 +53,54 @@ namespace ProjectLis
         private void AnimationOpacityCompletedHandler(object? sender, EventArgs e)
         {
             Opacity = 0d;
-            IsOpen = false;
-            TaskAwaiter?.SetResult();
+            TaskAwaiter?.TrySetResult();
         }
 
         public void Open()
         {
             if (IsOpen) return;
             Cancel = true;
-#warning Далее тут ->, перед открытием окна сделай так чтобы окно показывалось не резко, а через анимирование менеджера анимаций в самой IEL,
-#warning для Opacity, Width, Height
-#warning Напишу для 1 свойства Opacity, так как оно реализуется иначе, для остальных по аналогии с тем что ниже.
-#warning Opacity должен начинаться анимироваться самым последним!
 
-#warning Тут я показал анимирование, в dialog, свойства Opacity, строго от 0.0, до 1.0. Анимация длится 200 миллисекунд (1/5 секунды)
-            ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty, 0d, 1d, TimeSpan.FromMilliseconds(200d));
+            BeginAnimation(WidthProperty, null);
+            BeginAnimation(HeightProperty, null);
+            BeginAnimation(OpacityProperty, null);
+
+            double width = Width;
+            double height = Height;
+            TimeSpan duration = TimeSpan.FromMilliseconds(200);
+
+            ManagerAnimation.AnimateTakingZeroFromTo(this, WidthProperty, width * 0.9, width, duration);
+            ManagerAnimation.AnimateTakingZeroFromTo(this, HeightProperty, height * 0.9, height, duration);
+            ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty, 0d, 1d, duration);
+
             IsOpen = true;
             ShowDialog();
         }
 
         private async void AnswerYes(object sender, MouseButtonEventArgs e)
         {
+            if (!IsOpen || TaskAwaiter != null) return;
+
             Cancel = false;
             TaskAwaiter = new();
             BeginAnimation(OpacityProperty, AnimationOpacity);
             await TaskAwaiter.Task;
             Hide();
-
+            TaskAwaiter = null;
+            IsOpen = false;
         }
 
         private async void AnswerNo(object sender, MouseButtonEventArgs e)
         {
+            if (!IsOpen || TaskAwaiter != null) return;
+
             Cancel = true;
             TaskAwaiter = new();
             BeginAnimation(OpacityProperty, AnimationOpacity);
             await TaskAwaiter.Task;
             Hide();
+            TaskAwaiter = null;
+            IsOpen = false;
         }
     }
 }
