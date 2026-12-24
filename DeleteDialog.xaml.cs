@@ -60,7 +60,7 @@ namespace ProjectLis
         {
             if (IsOpen) return;
             Cancel = true;
-
+#warning Некорректно отображается анимирование - с каждым новым открытием, окно сужается
             BeginAnimation(WidthProperty, null);
             BeginAnimation(HeightProperty, null);
             BeginAnimation(OpacityProperty, null);
