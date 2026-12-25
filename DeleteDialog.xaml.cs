@@ -75,7 +75,8 @@ namespace ProjectLis
             Opacity = 0d;
 
             TimeSpan duration = TimeSpan.FromMilliseconds(200);
-
+#warning Нужно чтобы анимирование размера начиналось с 0 и по центру самого окна, это надо сделать по другому
+#warning Дам наводку - это не через свойства окна надо делать
             ManagerAnimation.AnimateTakingZeroFromTo(this, WidthProperty, DialogWidth * 0.9, DialogWidth, duration);
             ManagerAnimation.AnimateTakingZeroFromTo(this, HeightProperty, DialogHeight * 0.9, DialogHeight, duration);
             ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty, 0d, 1d, duration);
