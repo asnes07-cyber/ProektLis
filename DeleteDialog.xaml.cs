@@ -12,6 +12,9 @@ namespace ProjectLis
     {
         public bool Cancel { get; private set; } = true;
 
+        private readonly double DialogWidth;
+        private readonly double DialogHeight;
+
         private bool IsOpen = false;
 
         private TaskCompletionSource? TaskAwaiter;
@@ -27,6 +30,9 @@ namespace ProjectLis
         public DeleteDialog()
         {
             InitializeComponent();
+
+            DialogWidth = Width;
+            DialogHeight = Height;
 
             Color green = Color.FromRgb(152, 196, 142);
             Color red = Color.FromRgb(230, 70, 93);
@@ -60,17 +66,18 @@ namespace ProjectLis
         {
             if (IsOpen) return;
             Cancel = true;
-#warning Некорректно отображается анимирование - с каждым новым открытием, окно сужается
             BeginAnimation(WidthProperty, null);
             BeginAnimation(HeightProperty, null);
             BeginAnimation(OpacityProperty, null);
 
-            double width = Width;
-            double height = Height;
+            Width = DialogWidth;
+            Height = DialogHeight;
+            Opacity = 0d;
+
             TimeSpan duration = TimeSpan.FromMilliseconds(200);
 
-            ManagerAnimation.AnimateTakingZeroFromTo(this, WidthProperty, width * 0.9, width, duration);
-            ManagerAnimation.AnimateTakingZeroFromTo(this, HeightProperty, height * 0.9, height, duration);
+            ManagerAnimation.AnimateTakingZeroFromTo(this, WidthProperty, DialogWidth * 0.9, DialogWidth, duration);
+            ManagerAnimation.AnimateTakingZeroFromTo(this, HeightProperty, DialogHeight * 0.9, DialogHeight, duration);
             ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty, 0d, 1d, duration);
 
             IsOpen = true;

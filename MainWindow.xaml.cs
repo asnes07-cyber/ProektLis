@@ -16,7 +16,6 @@ namespace ProjectLis
             dialog = new();
 
             OpenDialogButton.Click += OpenDialog;
-#warning Программа работает даже при закрытии всех окон
         }
 
         private void OpenDialog(object sender, RoutedEventArgs e)
