@@ -6,7 +6,11 @@
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
         Background="Transparent" FontFamily="Arial" SnapsToDevicePixels="True" Opacity="0">
 
-    <Border Background="#EFEFEF" BorderBrush="Black" BorderThickness="1.5" CornerRadius="10">
+    <Border Background="#EFEFEF" BorderBrush="Black" BorderThickness="1.5" CornerRadius="10"
+            RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform>
+            <ScaleTransform x:Name="DialogScale" ScaleX="1" ScaleY="1" />
+        </Border.RenderTransform>
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />

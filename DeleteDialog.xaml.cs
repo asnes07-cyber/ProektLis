@@ -12,9 +12,6 @@ namespace ProjectLis
     {
         public bool Cancel { get; private set; } = true;
 
-        private readonly double DialogWidth;
-        private readonly double DialogHeight;
-
         private bool IsOpen = false;
 
         private TaskCompletionSource? TaskAwaiter;
@@ -30,9 +27,6 @@ namespace ProjectLis
         public DeleteDialog()
         {
             InitializeComponent();
-
-            DialogWidth = Width;
-            DialogHeight = Height;
 
             Color green = Color.FromRgb(152, 196, 142);
             Color red = Color.FromRgb(230, 70, 93);
@@ -66,19 +60,17 @@ namespace ProjectLis
         {
             if (IsOpen) return;
             Cancel = true;
-            BeginAnimation(WidthProperty, null);
-            BeginAnimation(HeightProperty, null);
+
+            DialogScale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+            DialogScale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
             BeginAnimation(OpacityProperty, null);
 
-            Width = DialogWidth;
-            Height = DialogHeight;
             Opacity = 0d;
 
             TimeSpan duration = TimeSpan.FromMilliseconds(200);
-#warning Нужно чтобы анимирование размера начиналось с 0 и по центру самого окна, это надо сделать по другому
-#warning Дам наводку - это не через свойства окна надо делать
-            ManagerAnimation.AnimateTakingZeroFromTo(this, WidthProperty, DialogWidth * 0.9, DialogWidth, duration);
-            ManagerAnimation.AnimateTakingZeroFromTo(this, HeightProperty, DialogHeight * 0.9, DialogHeight, duration);
+
+            ManagerAnimation.AnimateTakingZeroFromTo(DialogScale, ScaleTransform.ScaleXProperty, 0d, 1d, duration);
+            ManagerAnimation.AnimateTakingZeroFromTo(DialogScale, ScaleTransform.ScaleYProperty, 0d, 1d, duration);
             ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty, 0d, 1d, duration);
 
             IsOpen = true;
